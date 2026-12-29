@@ -1,0 +1,602 @@
+table '# Measures'
+
+	/// One row per employee and month worked.
+	measure 'Staff Months' =
+			COUNTROWS ( Staff )
+		formatString: #,0
+		displayFolder: People
+
+	/// Employees still in the bank at the end of the period.
+	measure 'Closing Headcount' =
+			VAR _LastMonth = MAX ( 'Date'[Month Start] )
+			RETURN
+			    CALCULATE ( COUNTROWS ( Staff ), 'Date'[Month Start] = _LastMonth, Staff[Is Leaver] = 0 )
+		formatString: #,0
+		displayFolder: People
+
+	/// Same period one year earlier. Blank when the selection includes 2023.
+	measure 'Closing Headcount LY' =
+			IF (
+			    MIN ( 'Date'[Date] ) >= DATE ( 2024, 1, 1 ),
+			    CALCULATE ( [Closing Headcount], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+			)
+		formatString: #,0
+		displayFolder: People
+
+	measure 'Closing Headcount vs LY' =
+			VAR _Change = DIVIDE ( [Closing Headcount] - [Closing Headcount LY], [Closing Headcount LY] )
+			RETURN
+			    IF ( NOT ISBLANK ( _Change ), IF ( _Change >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( _Change ), "0.0%" ) )
+		displayFolder: People
+
+	measure 'Closing Headcount YoY %' =
+			DIVIDE ( [Closing Headcount] - [Closing Headcount LY], [Closing Headcount LY] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: People
+
+	measure 'New Hires' =
+			CALCULATE ( COUNTROWS ( Staff ), Staff[Is New Hire] = 1 )
+		formatString: #,0
+		displayFolder: People
+
+	/// Same period one year earlier. Blank when the selection includes 2023.
+	measure 'New Hires LY' =
+			IF (
+			    MIN ( 'Date'[Date] ) >= DATE ( 2024, 1, 1 ),
+			    CALCULATE ( [New Hires], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+			)
+		formatString: #,0
+		displayFolder: People
+
+	measure 'New Hires vs LY' =
+			VAR _Change = DIVIDE ( [New Hires] - [New Hires LY], [New Hires LY] )
+			RETURN
+			    IF ( NOT ISBLANK ( _Change ), IF ( _Change >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( _Change ), "0.0%" ) )
+		displayFolder: People
+
+	measure Leavers =
+			CALCULATE ( COUNTROWS ( Staff ), Staff[Is Leaver] = 1 )
+		formatString: #,0
+		displayFolder: People
+
+	/// Same period one year earlier. Blank when the selection includes 2023.
+	measure 'Leavers LY' =
+			IF (
+			    MIN ( 'Date'[Date] ) >= DATE ( 2024, 1, 1 ),
+			    CALCULATE ( [Leavers], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+			)
+		formatString: #,0
+		displayFolder: People
+
+	measure 'Leavers vs LY' =
+			VAR _Change = DIVIDE ( [Leavers] - [Leavers LY], [Leavers LY] )
+			RETURN
+			    IF ( NOT ISBLANK ( _Change ), IF ( _Change >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( _Change ), "0.0%" ) )
+		displayFolder: People
+
+	measure 'Net Headcount Change' =
+			[New Hires] - [Leavers]
+		formatString: +#,0;-#,0;0
+		displayFolder: People
+
+	/// Same period one year earlier. Blank when the selection includes 2023.
+	measure 'Net Headcount Change LY' =
+			IF (
+			    MIN ( 'Date'[Date] ) >= DATE ( 2024, 1, 1 ),
+			    CALCULATE ( [Net Headcount Change], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+			)
+		formatString: +#,0;-#,0;0
+		displayFolder: People
+
+	measure 'Net Headcount Change vs LY' =
+			VAR _Change = [Net Headcount Change] - [Net Headcount Change LY]
+			RETURN
+			    IF ( NOT ISBLANK ( [Net Headcount Change LY] ), IF ( _Change >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( _Change ), "#,0" ) )
+		displayFolder: People
+
+	/// New hires per year as a share of average headcount.
+	measure 'Hire Rate %' =
+			DIVIDE ( [New Hires], [Staff Months] ) * 12
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: People
+
+	/// Same period one year earlier. Blank when the selection includes 2023.
+	measure 'Hire Rate % LY' =
+			IF (
+			    MIN ( 'Date'[Date] ) >= DATE ( 2024, 1, 1 ),
+			    CALCULATE ( [Hire Rate %], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: People
+
+	measure 'Hire Rate % vs LY' =
+			VAR _Change = [Hire Rate %] - [Hire Rate % LY]
+			RETURN
+			    IF ( NOT ISBLANK ( [Hire Rate % LY] ), IF ( _Change >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( _Change ) * 100, "0.0" ) & " pp" )
+		displayFolder: People
+
+	measure 'Part-Time Share of Hires %' =
+			DIVIDE ( CALCULATE ( [New Hires], Staff[Contract] = "Part-time" ), [New Hires] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: People
+
+	/// Same period one year earlier. Blank when the selection includes 2023.
+	measure 'Part-Time Share of Hires % LY' =
+			IF (
+			    MIN ( 'Date'[Date] ) >= DATE ( 2024, 1, 1 ),
+			    CALCULATE ( [Part-Time Share of Hires %], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: People
+
+	measure 'Part-Time Share of Hires % vs LY' =
+			VAR _Change = [Part-Time Share of Hires %] - [Part-Time Share of Hires % LY]
+			RETURN
+			    IF ( NOT ISBLANK ( [Part-Time Share of Hires % LY] ), IF ( _Change >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( _Change ) * 100, "0.0" ) & " pp" )
+		displayFolder: People
+
+	/// Annualised: leavers per year as a share of average headcount.
+	measure 'Turnover %' =
+			DIVIDE ( [Leavers], [Staff Months] ) * 12
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: People
+
+	/// Same period one year earlier. Blank when the selection includes 2023.
+	measure 'Turnover % LY' =
+			IF (
+			    MIN ( 'Date'[Date] ) >= DATE ( 2024, 1, 1 ),
+			    CALCULATE ( [Turnover %], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: People
+
+	measure 'Turnover % vs LY' =
+			VAR _Change = [Turnover %] - [Turnover % LY]
+			RETURN
+			    IF ( NOT ISBLANK ( [Turnover % LY] ), IF ( _Change >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( _Change ) * 100, "0.0" ) & " pp" )
+		displayFolder: People
+
+	measure 'Voluntary Share %' =
+			DIVIDE ( CALCULATE ( [Leavers], Staff[Leave Reason] = "Voluntary" ), [Leavers] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: People
+
+	/// Same period one year earlier. Blank when the selection includes 2023.
+	measure 'Voluntary Share % LY' =
+			IF (
+			    MIN ( 'Date'[Date] ) >= DATE ( 2024, 1, 1 ),
+			    CALCULATE ( [Voluntary Share %], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: People
+
+	measure 'Voluntary Share % vs LY' =
+			VAR _Change = [Voluntary Share %] - [Voluntary Share % LY]
+			RETURN
+			    IF ( NOT ISBLANK ( [Voluntary Share % LY] ), IF ( _Change >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( _Change ) * 100, "0.0" ) & " pp" )
+		displayFolder: People
+
+	measure 'Turnover % Under 30' =
+			CALCULATE ( [Turnover %], Staff[Age Group] = "Under 30" )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: People
+
+	measure 'Turnover % 30 and over' =
+			CALCULATE ( [Turnover %], Staff[Age Group] <> "Under 30" )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: People
+
+	measure 'Turnover Under 30 Factor' =
+			VAR _Factor = DIVIDE ( [Turnover % Under 30], [Turnover % 30 and over] )
+			RETURN
+			    IF ( NOT ISBLANK ( _Factor ), "|  ratio " & FORMAT ( _Factor, "0.0" ) )
+		displayFolder: People
+
+	/// Percentage points above or below the bank-wide rate.
+	measure 'Turnover vs Bank' =
+			IF (
+			    HASONEVALUE ( Branch[Branch] ),
+			    ( [Turnover %] - CALCULATE ( [Turnover %], ALL ( Branch ) ) ) * 100
+			)
+		formatString: +0.0;-0.0;0.0
+		displayFolder: People
+
+	/// Normal: within what chance alone produces (95%). Watch: outside 95%. Act: outside 99.8%.
+	measure 'Turnover Signal' =
+			VAR _P = CALCULATE ( DIVIDE ( [Leavers], [Staff Months] ), ALL ( Branch ) )
+			VAR _N = [Staff Months]
+			VAR _Z = DIVIDE ( [Leavers] - _N * _P, SQRT ( _N * _P * ( 1 - _P ) ) )
+			RETURN
+			    IF (
+			        HASONEVALUE ( Branch[Branch] ),
+			        SWITCH ( TRUE (), ABS ( _Z ) > 3.09, "Act", ABS ( _Z ) > 1.96, "Watch", "Normal" )
+			    )
+		displayFolder: People
+
+	measure 'Turnover Signal Colour' =
+			SWITCH ( [Turnover Signal], "Act", "#A30024", "Watch", "#B25E00", "#605E5C" )
+		displayFolder: People
+
+	/// New hires with at least 60 days of follow-up.
+	measure 'Observed Hires' =
+			SUM ( Staff[Observed Hire] )
+		formatString: #,0
+		displayFolder: People\Early leavers
+
+	/// New hires who left within 60 days, counted in the month they were hired.
+	measure 'Early Leavers' =
+			SUM ( Staff[Early Exit Hire] )
+		formatString: #,0
+		displayFolder: People\Early leavers
+
+	/// Same period one year earlier. Blank when the selection includes 2023.
+	measure 'Early Leavers LY' =
+			IF (
+			    MIN ( 'Date'[Date] ) >= DATE ( 2024, 1, 1 ),
+			    CALCULATE ( [Early Leavers], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+			)
+		formatString: #,0
+		displayFolder: People\Early leavers
+
+	measure 'Early Leavers vs LY' =
+			VAR _Change = DIVIDE ( [Early Leavers] - [Early Leavers LY], [Early Leavers LY] )
+			RETURN
+			    IF ( NOT ISBLANK ( _Change ), IF ( _Change >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( _Change ), "0.0%" ) )
+		displayFolder: People\Early leavers
+
+	measure 'Early Leaver Rate %' =
+			DIVIDE ( [Early Leavers], [Observed Hires] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: People\Early leavers
+
+	/// Same period one year earlier. Blank when the selection includes 2023.
+	measure 'Early Leaver Rate % LY' =
+			IF (
+			    MIN ( 'Date'[Date] ) >= DATE ( 2024, 1, 1 ),
+			    CALCULATE ( [Early Leaver Rate %], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: People\Early leavers
+
+	measure 'Early Leaver Rate % vs LY' =
+			VAR _Change = [Early Leaver Rate %] - [Early Leaver Rate % LY]
+			RETURN
+			    IF ( NOT ISBLANK ( [Early Leaver Rate % LY] ), IF ( _Change >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( _Change ) * 100, "0.0" ) & " pp" )
+		displayFolder: People\Early leavers
+
+	measure 'Early Share of Leavers %' =
+			DIVIDE ( SUM ( Staff[Is Early Leaver] ), [Leavers] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: People\Early leavers
+
+	/// Same period one year earlier. Blank when the selection includes 2023.
+	measure 'Early Share of Leavers % LY' =
+			IF (
+			    MIN ( 'Date'[Date] ) >= DATE ( 2024, 1, 1 ),
+			    CALCULATE ( [Early Share of Leavers %], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: People\Early leavers
+
+	measure 'Early Share of Leavers % vs LY' =
+			VAR _Change = [Early Share of Leavers %] - [Early Share of Leavers % LY]
+			RETURN
+			    IF ( NOT ISBLANK ( [Early Share of Leavers % LY] ), IF ( _Change >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( _Change ) * 100, "0.0" ) & " pp" )
+		displayFolder: People\Early leavers
+
+	measure 'Early Rate Under 30' =
+			CALCULATE ( [Early Leaver Rate %], Staff[Age Group] = "Under 30" )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: People\Early leavers
+
+	measure 'Early Rate 30 and over' =
+			CALCULATE ( [Early Leaver Rate %], Staff[Age Group] <> "Under 30" )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: People\Early leavers
+
+	measure 'Early Rate Under 30 Factor' =
+			VAR _Factor = DIVIDE ( [Early Rate Under 30], [Early Rate 30 and over] )
+			RETURN
+			    IF ( NOT ISBLANK ( _Factor ), "|  ratio " & FORMAT ( _Factor, "0.0" ) )
+		displayFolder: People\Early leavers
+
+	/// Cost per hire of each source times the number of hires.
+	measure 'Hiring Cost' =
+			SUMX ( Source, Source[Cost per Hire] * CALCULATE ( [New Hires] ) )
+		formatString: """CHF ""#,0"
+		displayFolder: People\Hiring sources
+
+	/// Same period one year earlier. Blank when the selection includes 2023.
+	measure 'Hiring Cost LY' =
+			IF (
+			    MIN ( 'Date'[Date] ) >= DATE ( 2024, 1, 1 ),
+			    CALCULATE ( [Hiring Cost], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+			)
+		formatString: """CHF ""#,0"
+		displayFolder: People\Hiring sources
+
+	measure 'Hiring Cost vs LY' =
+			VAR _Change = DIVIDE ( [Hiring Cost] - [Hiring Cost LY], [Hiring Cost LY] )
+			RETURN
+			    IF ( NOT ISBLANK ( _Change ), IF ( _Change >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( _Change ), "0.0%" ) )
+		displayFolder: People\Hiring sources
+
+	measure 'Average Cost per Hire' =
+			DIVIDE ( [Hiring Cost], [New Hires] )
+		formatString: """CHF ""#,0"
+		displayFolder: People\Hiring sources
+
+	/// Hiring cost divided by hires who stay more than 60 days.
+	measure 'Cost per Retained Hire' =
+			DIVIDE (
+			    SUMX ( Source, Source[Cost per Hire] * CALCULATE ( [Observed Hires] ) ),
+			    [Observed Hires] - [Early Leavers]
+			)
+		formatString: """CHF ""#,0"
+		displayFolder: People\Hiring sources
+
+	/// Same period one year earlier. Blank when the selection includes 2023.
+	measure 'Cost per Retained Hire LY' =
+			IF (
+			    MIN ( 'Date'[Date] ) >= DATE ( 2024, 1, 1 ),
+			    CALCULATE ( [Cost per Retained Hire], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+			)
+		formatString: """CHF ""#,0"
+		displayFolder: People\Hiring sources
+
+	measure 'Cost per Retained Hire vs LY' =
+			VAR _Change = DIVIDE ( [Cost per Retained Hire] - [Cost per Retained Hire LY], [Cost per Retained Hire LY] )
+			RETURN
+			    IF ( NOT ISBLANK ( _Change ), IF ( _Change >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( _Change ), "0.0%" ) )
+		displayFolder: People\Hiring sources
+
+	/// Share of new hires that only make up for leavers.
+	measure 'Replacement Share %' =
+			IF ( [New Hires] > 0, MIN ( 1, DIVIDE ( [Leavers], [New Hires] ) ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: People
+
+	/// Same period one year earlier. Blank when the selection includes 2023.
+	measure 'Replacement Share % LY' =
+			IF (
+			    MIN ( 'Date'[Date] ) >= DATE ( 2024, 1, 1 ),
+			    CALCULATE ( [Replacement Share %], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: People
+
+	measure 'Replacement Share % vs LY' =
+			VAR _Change = [Replacement Share %] - [Replacement Share % LY]
+			RETURN
+			    IF ( NOT ISBLANK ( [Replacement Share % LY] ), IF ( _Change >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( _Change ) * 100, "0.0" ) & " pp" )
+		displayFolder: People
+
+	measure 'Rate Before Start' =
+			CALCULATE ( [Early Leaver Rate %], Staff[After Pilot Start] = FALSE () )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: People\Onboarding pilot
+
+	measure 'Hires Before Start' =
+			CALCULATE ( [Observed Hires], Staff[After Pilot Start] = FALSE () )
+		formatString: #,0
+		displayFolder: People\Onboarding pilot
+
+	measure 'Rate After Start' =
+			CALCULATE ( [Early Leaver Rate %], Staff[After Pilot Start] = TRUE () )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: People\Onboarding pilot
+
+	measure 'Hires After Start' =
+			CALCULATE ( [Observed Hires], Staff[After Pilot Start] = TRUE () )
+		formatString: #,0
+		displayFolder: People\Onboarding pilot
+
+	measure 'Rate Change (pp)' =
+			IF (
+			    NOT ISBLANK ( [Hires Before Start] ) && NOT ISBLANK ( [Hires After Start] ),
+			    ( [Rate After Start] - [Rate Before Start] ) * 100
+			)
+		formatString: +0.0;-0.0;0.0
+		displayFolder: People\Onboarding pilot
+
+	measure 'Pilot Rate After' =
+			CALCULATE ( [Rate After Start], Branch[Pilot Group] = "Pilot branches" )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: People\Onboarding pilot
+
+	measure 'Pilot Rate Before' =
+			CALCULATE ( [Rate Before Start], Branch[Pilot Group] = "Pilot branches" )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: People\Onboarding pilot
+
+	measure 'Pilot Hires After' =
+			CALCULATE ( [Hires After Start], Branch[Pilot Group] = "Pilot branches" )
+		formatString: #,0
+		displayFolder: People\Onboarding pilot
+
+	measure 'Pilot Rate Change' =
+			VAR _Change = [Pilot Rate After] - [Pilot Rate Before]
+			RETURN
+			    IF ( _Change >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( _Change ) * 100, "0.0" ) & " pp"
+		displayFolder: People\Onboarding pilot
+
+	measure 'Other Rate After' =
+			CALCULATE ( [Rate After Start], Branch[Pilot Group] = "Other branches" )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: People\Onboarding pilot
+
+	measure 'Other Rate Before' =
+			CALCULATE ( [Rate Before Start], Branch[Pilot Group] = "Other branches" )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: People\Onboarding pilot
+
+	measure 'Other Hires After' =
+			CALCULATE ( [Hires After Start], Branch[Pilot Group] = "Other branches" )
+		formatString: #,0
+		displayFolder: People\Onboarding pilot
+
+	measure 'Other Rate Change' =
+			VAR _Change = [Other Rate After] - [Other Rate Before]
+			RETURN
+			    IF ( _Change >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( _Change ) * 100, "0.0" ) & " pp"
+		displayFolder: People\Onboarding pilot
+
+	/// Difference in differences: change in the pilot branches minus change in the other branches.
+	measure 'Pilot Effect (pp)' =
+			( ( [Pilot Rate After] - [Pilot Rate Before] ) - ( [Other Rate After] - [Other Rate Before] ) ) * 100
+		formatString: +0.0;-0.0;0.0
+		displayFolder: People\Onboarding pilot
+
+	/// Where the pilot branches would be if they had followed the other branches.
+	measure 'Pilot Expected Rate' =
+			[Pilot Rate Before] + [Other Rate After] - [Other Rate Before]
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: People\Onboarding pilot
+
+	measure 'Pilot vs Expected' =
+			IF ( [Pilot Effect (pp)] < 0, "▼ better than expected", "▲ worse than expected" )
+		displayFolder: People\Onboarding pilot
+
+	measure 'Pilot Share of Hires' =
+			"|  " & FORMAT ( DIVIDE ( [Pilot Hires After], [Pilot Hires After] + [Other Hires After] ), "0%" ) & " in the pilot"
+		displayFolder: People\Onboarding pilot
+
+	/// Green: better than the same period last year. Red: worse.
+	measure 'Closing Headcount Colour' =
+			VAR _Change = [Closing Headcount] - [Closing Headcount LY]
+			RETURN
+			    IF ( NOT ISBLANK ( [Closing Headcount LY] ), SWITCH ( TRUE (), ROUND ( _Change, 6 ) = 0, "#605E5C", _Change > 0, "#107C41", "#C50F1F" ) )
+		displayFolder: Colours
+
+	/// Green: better than the same period last year. Red: worse.
+	measure 'New Hires Colour' =
+			VAR _Change = [New Hires] - [New Hires LY]
+			RETURN
+			    IF ( NOT ISBLANK ( [New Hires LY] ), SWITCH ( TRUE (), ROUND ( _Change, 6 ) = 0, "#605E5C", _Change > 0, "#107C41", "#C50F1F" ) )
+		displayFolder: Colours
+
+	/// Green: better than the same period last year. Red: worse.
+	measure 'Net Headcount Change Colour' =
+			VAR _Change = [Net Headcount Change] - [Net Headcount Change LY]
+			RETURN
+			    IF ( NOT ISBLANK ( [Net Headcount Change LY] ), SWITCH ( TRUE (), ROUND ( _Change, 6 ) = 0, "#605E5C", _Change > 0, "#107C41", "#C50F1F" ) )
+		displayFolder: Colours
+
+	/// Green: better than the same period last year. Red: worse.
+	measure 'Hire Rate % Colour' =
+			VAR _Change = [Hire Rate %] - [Hire Rate % LY]
+			RETURN
+			    IF ( NOT ISBLANK ( [Hire Rate % LY] ), SWITCH ( TRUE (), ROUND ( _Change, 6 ) = 0, "#605E5C", _Change > 0, "#107C41", "#C50F1F" ) )
+		displayFolder: Colours
+
+	/// Green: better than the same period last year. Red: worse.
+	measure 'Turnover % Colour' =
+			VAR _Change = [Turnover %] - [Turnover % LY]
+			RETURN
+			    IF ( NOT ISBLANK ( [Turnover % LY] ), SWITCH ( TRUE (), ROUND ( _Change, 6 ) = 0, "#605E5C", _Change > 0, "#C50F1F", "#107C41" ) )
+		displayFolder: Colours
+
+	/// Green: better than the same period last year. Red: worse.
+	measure 'Leavers Colour' =
+			VAR _Change = [Leavers] - [Leavers LY]
+			RETURN
+			    IF ( NOT ISBLANK ( [Leavers LY] ), SWITCH ( TRUE (), ROUND ( _Change, 6 ) = 0, "#605E5C", _Change > 0, "#C50F1F", "#107C41" ) )
+		displayFolder: Colours
+
+	/// Green: better than the same period last year. Red: worse.
+	measure 'Voluntary Share % Colour' =
+			VAR _Change = [Voluntary Share %] - [Voluntary Share % LY]
+			RETURN
+			    IF ( NOT ISBLANK ( [Voluntary Share % LY] ), SWITCH ( TRUE (), ROUND ( _Change, 6 ) = 0, "#605E5C", _Change > 0, "#C50F1F", "#107C41" ) )
+		displayFolder: Colours
+
+	/// Green: better than the same period last year. Red: worse.
+	measure 'Early Leavers Colour' =
+			VAR _Change = [Early Leavers] - [Early Leavers LY]
+			RETURN
+			    IF ( NOT ISBLANK ( [Early Leavers LY] ), SWITCH ( TRUE (), ROUND ( _Change, 6 ) = 0, "#605E5C", _Change > 0, "#C50F1F", "#107C41" ) )
+		displayFolder: Colours
+
+	/// Green: better than the same period last year. Red: worse.
+	measure 'Early Leaver Rate % Colour' =
+			VAR _Change = [Early Leaver Rate %] - [Early Leaver Rate % LY]
+			RETURN
+			    IF ( NOT ISBLANK ( [Early Leaver Rate % LY] ), SWITCH ( TRUE (), ROUND ( _Change, 6 ) = 0, "#605E5C", _Change > 0, "#C50F1F", "#107C41" ) )
+		displayFolder: Colours
+
+	/// Green: better than the same period last year. Red: worse.
+	measure 'Early Share of Leavers % Colour' =
+			VAR _Change = [Early Share of Leavers %] - [Early Share of Leavers % LY]
+			RETURN
+			    IF ( NOT ISBLANK ( [Early Share of Leavers % LY] ), SWITCH ( TRUE (), ROUND ( _Change, 6 ) = 0, "#605E5C", _Change > 0, "#C50F1F", "#107C41" ) )
+		displayFolder: Colours
+
+	/// Green: better than the same period last year. Red: worse.
+	measure 'Replacement Share % Colour' =
+			VAR _Change = [Replacement Share %] - [Replacement Share % LY]
+			RETURN
+			    IF ( NOT ISBLANK ( [Replacement Share % LY] ), SWITCH ( TRUE (), ROUND ( _Change, 6 ) = 0, "#605E5C", _Change > 0, "#C50F1F", "#107C41" ) )
+		displayFolder: Colours
+
+	/// Green: better than the same period last year. Red: worse.
+	measure 'Cost per Retained Hire Colour' =
+			VAR _Change = [Cost per Retained Hire] - [Cost per Retained Hire LY]
+			RETURN
+			    IF ( NOT ISBLANK ( [Cost per Retained Hire LY] ), SWITCH ( TRUE (), ROUND ( _Change, 6 ) = 0, "#605E5C", _Change > 0, "#C50F1F", "#107C41" ) )
+		displayFolder: Colours
+
+	/// Green: better than the same period last year. Red: worse.
+	measure 'Part-Time Share of Hires % Colour' =
+			VAR _Change = [Part-Time Share of Hires %] - [Part-Time Share of Hires % LY]
+			RETURN
+			    IF ( NOT ISBLANK ( [Part-Time Share of Hires % LY] ), SWITCH ( TRUE (), ROUND ( _Change, 6 ) = 0, "#605E5C", _Change > 0, "#605E5C", "#605E5C" ) )
+		displayFolder: Colours
+
+	/// Green: better than the same period last year. Red: worse.
+	measure 'Hiring Cost Colour' =
+			VAR _Change = [Hiring Cost] - [Hiring Cost LY]
+			RETURN
+			    IF ( NOT ISBLANK ( [Hiring Cost LY] ), SWITCH ( TRUE (), ROUND ( _Change, 6 ) = 0, "#605E5C", _Change > 0, "#605E5C", "#605E5C" ) )
+		displayFolder: Colours
+
+	measure 'Turnover Under 30 Factor Colour' =
+			IF ( NOT ISBLANK ( [Turnover % 30 and over] ), IF ( [Turnover % Under 30] <= [Turnover % 30 and over], "#107C41", "#C50F1F" ) )
+		displayFolder: Colours
+
+	measure 'Early Rate Under 30 Factor Colour' =
+			IF ( NOT ISBLANK ( [Early Rate 30 and over] ), IF ( [Early Rate Under 30] <= [Early Rate 30 and over], "#107C41", "#C50F1F" ) )
+		displayFolder: Colours
+
+	measure 'Turnover vs Bank Colour' =
+			IF ( NOT ISBLANK ( [Turnover vs Bank] ), IF ( [Turnover vs Bank] <= 0, "#107C41", "#C50F1F" ) )
+		displayFolder: Colours
+
+	measure 'Pilot Rate Change Colour' =
+			IF ( [Pilot Rate After] <= [Pilot Rate Before], "#107C41", "#C50F1F" )
+		displayFolder: Colours
+
+	measure 'Other Rate Change Colour' =
+			IF ( [Other Rate After] <= [Other Rate Before], "#107C41", "#C50F1F" )
+		displayFolder: Colours
+
+	measure 'Pilot vs Expected Colour' =
+			IF ( [Pilot Effect (pp)] <= 0, "#107C41", "#C50F1F" )
+		displayFolder: Colours
+
+	measure 'Pilot Share of Hires Colour' =
+			"#605E5C"
+		displayFolder: Colours
+
+	measure 'Rate Change Colour' =
+			IF ( NOT ISBLANK ( [Rate Change (pp)] ), IF ( [Rate Change (pp)] <= 0, "#107C41", "#C50F1F" ) )
+		displayFolder: Colours
+
+	column Column1
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Column1]
+
+	partition '# Measures' = calculated
+		mode: import
+		source = DATATABLE ( "Column1", STRING, {{ BLANK () }} )

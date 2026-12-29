@@ -1,0 +1,12 @@
+relationship 99127c4a-c432-54bf-84e6-096c33ed9503
+	fromColumn: Staff.'Month Start'
+	toColumn: Date.Date
+
+relationship 155e2aab-4ee2-5961-a495-0004a170bc1d
+	fromColumn: Staff.'Branch ID'
+	toColumn: Branch.'Branch ID'
+
+relationship 94ed5366-0d67-5866-8370-924ce4d79094
+	fromColumn: Staff.'Source ID'
+	toColumn: Source.'Source ID'
+

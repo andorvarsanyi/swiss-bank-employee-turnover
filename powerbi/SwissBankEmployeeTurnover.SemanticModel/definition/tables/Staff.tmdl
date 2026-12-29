@@ -1,0 +1,124 @@
+table Staff
+
+	column 'Month Start'
+		dataType: dateTime
+		isHidden
+		summarizeBy: none
+		sourceColumn: month_start
+
+	column 'Employee ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: employee_id
+
+	column 'Branch ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: branch_id
+
+	column 'Source ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: source_id
+
+	column 'After Pilot Start'
+		dataType: boolean
+		isHidden
+		summarizeBy: none
+		sourceColumn: after_pilot_start
+
+	column Gender
+		dataType: string
+		summarizeBy: none
+		sourceColumn: gender
+
+	column Contract
+		dataType: string
+		summarizeBy: none
+		sourceColumn: contract
+
+	column 'Age Group'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: age_group
+		sortByColumn: 'Age Group Sort'
+
+	column 'Age Group Sort'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: age_group_sort
+
+	column 'Leave Reason'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: leave_reason
+
+	column 'Months Since Hiring'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: tenure_months
+
+	column 'Tenure Band'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: tenure_band
+		sortByColumn: 'Tenure Band Sort'
+
+	column 'Tenure Band Sort'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: tenure_band_sort
+
+	column 'Is New Hire'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: is_new_hire
+
+	column 'Is Leaver'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: is_leaver
+
+	column 'Is Early Leaver'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: is_early_leaver
+
+	column 'Observed Hire'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: is_observed_hire
+
+	column 'Early Exit Hire'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: is_early_exit_hire
+
+	partition Staff = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\fact_staff_month.parquet"))
+				in
+				    Source

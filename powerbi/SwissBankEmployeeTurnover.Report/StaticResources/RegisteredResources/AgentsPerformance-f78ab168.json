@@ -1,0 +1,67 @@
+{
+  "name": "AgentsPerformance-f78ab168.json",
+  "dataColors": [
+    "#0D4FBD",
+    "#118DFF",
+    "#DC143C",
+    "#808285",
+    "#A30024",
+    "#9CC9F5",
+    "#C7C8CA",
+    "#E99AA8",
+    "#252423",
+    "#605E5C"
+  ],
+  "good": "#107C41",
+  "neutral": "#A6A8AB",
+  "bad": "#C50F1F",
+  "maximum": "#0D4FBD",
+  "center": "#F0F2F1",
+  "minimum": "#C6E3FF",
+  "foreground": "#252423",
+  "background": "#FFFFFF",
+  "tableAccent": "#118DFF",
+  "textClasses": {
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 11,
+      "color": "#252423"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 14,
+      "color": "#252423"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Bold",
+      "fontSize": 28,
+      "color": "#252423"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#252423"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": false
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": false
+          }
+        ]
+      }
+    }
+  }
+}

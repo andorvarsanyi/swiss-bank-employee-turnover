@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "SwissBankEmployeeTurnover"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d2d03f68-8ed1-55fe-a79d-3b33ba25538f"
+  }
+}

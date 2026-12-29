@@ -1,0 +1,7 @@
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+data/bank.duckdb*
+**/.pbi/localSettings.json
+**/.pbi/cache.abf

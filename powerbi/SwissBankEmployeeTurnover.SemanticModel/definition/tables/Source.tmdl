@@ -1,0 +1,29 @@
+table Source
+
+	column 'Source ID'
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: source_id
+
+	column Source
+		dataType: string
+		summarizeBy: none
+		sourceColumn: source
+
+	column 'Cost per Hire'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: cost_per_hire
+
+	partition Source = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\dim_source.parquet"))
+				in
+				    Source

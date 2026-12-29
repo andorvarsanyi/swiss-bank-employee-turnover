@@ -1,0 +1,5 @@
+/// Folder that holds the Parquet files of this repository (data\model). Change it once after cloning.
+expression DataFolder = "C:\swiss-bank\data\model" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+
+	annotation PBI_ResultType = Text
+

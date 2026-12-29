@@ -1,0 +1,40 @@
+table Branch
+
+	column 'Branch ID'
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: branch_id
+
+	column Branch
+		dataType: string
+		summarizeBy: none
+		sourceColumn: branch
+
+	column Region
+		dataType: string
+		summarizeBy: none
+		sourceColumn: region
+		sortByColumn: 'Region Sort'
+
+	column 'Region Sort'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: region_sort
+
+	column 'Pilot Group'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: pilot_group
+
+	partition Branch = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\dim_branch.parquet"))
+				in
+				    Source

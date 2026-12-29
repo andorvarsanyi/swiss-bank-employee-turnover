@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "SwissBankEmployeeTurnover"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "53886fcd-ef0a-5c6c-b495-c810f58ef923"
+  }
+}

@@ -1,0 +1,6 @@
+source,cost_per_hire,hires,observed_hires,early_leaver_rate_pct,cost_per_retained_hire,lost_cost_k
+Employee referral,3000,324,305,6.2,3199.0,57.0
+Campus,4800,237,228,14.0,5584.0,154.0
+Career site,2200,502,480,14.2,2563.0,150.0
+Agency,16500,214,206,18.4,20232.0,627.0
+Job portal,3600,721,683,21.4,4579.0,526.0

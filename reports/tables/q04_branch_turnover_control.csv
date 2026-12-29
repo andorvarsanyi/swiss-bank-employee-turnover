@@ -1,0 +1,31 @@
+branch,region,avg_headcount,leavers,turnover_pct,z_score,status
+Zürich Oerlikon,Zürich,206,94,15.2,2.27,watch
+Uster,Zürich,103,48,15.5,1.75,normal
+Frauenfeld,Ostschweiz,91,43,15.7,1.74,normal
+Dietikon,Zürich,106,46,14.5,1.24,normal
+St. Gallen,Ostschweiz,108,46,14.2,1.13,normal
+Olten,Nordwestschweiz,104,43,13.8,0.9,normal
+Schwyz,Zentralschweiz,101,40,13.2,0.58,normal
+Sursee,Zentralschweiz,105,41,13.1,0.52,normal
+Basel Marktplatz,Nordwestschweiz,266,101,12.7,0.51,normal
+Genève Rive,Romandie,257,97,12.6,0.43,normal
+Chur,Ostschweiz,111,43,12.9,0.43,normal
+Bern Bahnhof,Mittelland,260,98,12.6,0.41,normal
+Thun,Mittelland,98,37,12.6,0.26,normal
+Biel,Mittelland,104,39,12.5,0.24,normal
+Fribourg,Romandie,116,43,12.4,0.18,normal
+Liestal,Nordwestschweiz,112,40,11.9,-0.09,normal
+Burgdorf,Mittelland,106,37,11.6,-0.22,normal
+Schaffhausen,Ostschweiz,109,37,11.3,-0.4,normal
+Winterthur,Zürich,97,32,11.0,-0.53,normal
+Lausanne,Romandie,95,31,10.8,-0.59,normal
+Luzern,Zentralschweiz,99,32,10.8,-0.63,normal
+Zürich Paradeplatz,Zürich,270,90,11.1,-0.76,normal
+Aarau,Nordwestschweiz,119,38,10.6,-0.77,normal
+Neuchâtel,Romandie,110,35,10.6,-0.78,normal
+Lugano,Ticino,229,75,10.9,-0.88,normal
+Bellinzona,Ticino,124,39,10.4,-0.9,normal
+Baden,Nordwestschweiz,119,37,10.4,-0.92,normal
+Zürich Altstetten,Zürich,97,26,8.9,-1.56,normal
+Solothurn,Mittelland,111,30,9.0,-1.62,normal
+Zug,Zentralschweiz,109,24,7.3,-2.46,watch
