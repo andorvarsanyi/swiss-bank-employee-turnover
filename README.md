@@ -235,6 +235,6 @@ pytest -q                           # model, Power BI and README checks
 
 ## Credits
 
-The visual design follows an "Agents Performance" Power BI template, and some page ideas come from an "Employee Hiring and History" sample report. Model, measures, data pipeline and analysis are new. The sales side of the same invented bank is a separate project: [Swiss Bank: Advisor Performance](https://github.com/andorvarsanyi/swiss-bank-advisor-performance).
+The sales side of the same invented bank is a separate project: [Swiss Bank: Advisor Performance](https://github.com/andorvarsanyi/swiss-bank-advisor-performance).
 
 **Andor Varsanyi** · Banking and Finance MSc · School of Management and Law, ZHAW Zurich University of Applied Sciences · Code: MIT license
