@@ -4,11 +4,13 @@
 
 Andor Varsanyi · MSc Banking and Finance · ZHAW School of Management and Law
 
+🌐 [See all my projects on my portfolio website](https://andorvarsanyi.github.io)
+
 **📊 [Open the interactive Power BI dashboard](https://app.powerbi.com/view?r=eyJrIjoiOWQzMTBhNWYtMGVhMC00N2QzLWFkM2ItNThkMGI1MGRhZGM3IiwidCI6ImEyYjcwMWExLWE0OTUtNDM4Zi04MGQ4LWE3ZDZiMWJhNWE3YiJ9)** · **📄 [Read the report as PDF](reports/dashboard/dashboard.pdf)** (all pages, no software needed)
 
 SQL (CTEs, window functions, life table, `GROUPING SETS`) · star-schema modelling and data-quality testing · Power BI (DAX, tooltip page) · Python (pandas, statsmodels) · survival analysis · difference in differences · pytest and GitHub Actions
 
-![Python](https://img.shields.io/badge/Python-statistics-blue) ![DuckDB](https://img.shields.io/badge/DuckDB-SQL-yellow) ![DAX](https://img.shields.io/badge/DAX-94%20measures-118DFF) ![Tests](https://img.shields.io/badge/tests-pytest-brightgreen) ![Data](https://img.shields.io/badge/data-synthetic-lightgrey) [![Power BI dashboard](https://img.shields.io/badge/Power%20BI-Interactive%20dashboard-F2C811?logo=powerbi&logoColor=black)](https://www.example.com/employee-turnover-dashboard)
+![Python](https://img.shields.io/badge/Python-statistics-blue) ![DuckDB](https://img.shields.io/badge/DuckDB-SQL-yellow) ![DAX](https://img.shields.io/badge/DAX-94%20measures-118DFF) ![Tests](https://img.shields.io/badge/tests-pytest-brightgreen) ![Data](https://img.shields.io/badge/data-synthetic-lightgrey) [![Power BI dashboard](https://img.shields.io/badge/Power%20BI-Interactive%20dashboard-F2C811?logo=powerbi&logoColor=black)](https://app.powerbi.com/view?r=eyJrIjoiOWQzMTBhNWYtMGVhMC00N2QzLWFkM2ItNThkMGI1MGRhZGM3IiwidCI6ImEyYjcwMWExLWE0OTUtNDM4Zi04MGQ4LWE3ZDZiMWJhNWE3YiJ9)
 
 ### Quick access
 
@@ -24,7 +26,9 @@ SQL (CTEs, window functions, life table, `GROUPING SETS`) · star-schema modelli
 
 > **The data is synthetic.** The bank, its people and its figures are invented, and some patterns were [built in on purpose](data/README.md). The findings show the method, not a real company.
 
-[![Dashboard overview](reports/dashboard/1_overview.png)](reports/dashboard/dashboard.pdf)
+[![Dashboard overview](reports/dashboard/1_overview.png)](https://app.powerbi.com/view?r=eyJrIjoiOWQzMTBhNWYtMGVhMC00N2QzLWFkM2ItNThkMGI1MGRhZGM3IiwidCI6ImEyYjcwMWExLWE0OTUtNDM4Zi04MGQ4LWE3ZDZiMWJhNWE3YiJ9)
+
+<sub>Click the picture to open the live dashboard.</sub>
 
 ## The situation
 
@@ -195,7 +199,7 @@ RETURN
 
 ## Open the dashboard
 
-* **Online:** the [interactive dashboard](https://www.example.com/employee-turnover-dashboard).
+* **Online:** the [interactive dashboard](https://app.powerbi.com/view?r=eyJrIjoiOWQzMTBhNWYtMGVhMC00N2QzLWFkM2ItNThkMGI1MGRhZGM3IiwidCI6ImEyYjcwMWExLWE0OTUtNDM4Zi04MGQ4LWE3ZDZiMWJhNWE3YiJ9).
 * **Quickest:** the [PDF](reports/dashboard/dashboard.pdf).
 * **In Power BI Desktop (free):** download [`SwissBankEmployeeTurnover.pbix`](powerbi/SwissBankEmployeeTurnover.pbix). The data is included.
 * **As source code:** open [`SwissBankEmployeeTurnover.pbip`](powerbi/SwissBankEmployeeTurnover.pbip). Under *Transform data → Edit parameters*, set `DataFolder` to the full path of `data\model` on your computer, then refresh.
